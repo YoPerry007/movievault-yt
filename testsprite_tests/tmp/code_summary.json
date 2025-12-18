@@ -1,0 +1,129 @@
+{
+    "tech_stack": [
+        "JavaScript",
+        "React 19",
+        "Vite",
+        "React Router DOM",
+        "Tailwind CSS",
+        "Axios",
+        "Framer Motion",
+        "Lucide React Icons",
+        "FastAPI Backend",
+        "TMDB API Integration"
+    ],
+    "features": [
+        {
+            "name": "Navigation Bar",
+            "description": "Responsive navigation with logo, menu links (Home, Movies, TV Shows, Suggested Movies), and search functionality. Includes mobile hamburger menu.",
+            "files": [
+                "frontend/src/components/Navbar.jsx"
+            ]
+        },
+        {
+            "name": "Hero Banner",
+            "description": "Featured movie hero section with backdrop image, title, overview, and action buttons (Play and More Info) with gradient overlays.",
+            "files": [
+                "frontend/src/components/Hero.jsx"
+            ]
+        },
+        {
+            "name": "Movie Card",
+            "description": "Individual movie card component displaying poster, title, rating, and release date with hover effects and click-through to details.",
+            "files": [
+                "frontend/src/components/MovieCard.jsx"
+            ]
+        },
+        {
+            "name": "Movie Grid",
+            "description": "Responsive grid layout for displaying movies in 2-6 columns based on screen size with loading states.",
+            "files": [
+                "frontend/src/components/MovieGrid.jsx"
+            ]
+        },
+        {
+            "name": "Movie Row",
+            "description": "Horizontal scrollable row of movie cards with navigation arrows and smooth scrolling animations.",
+            "files": [
+                "frontend/src/components/MovieRow.jsx"
+            ]
+        },
+        {
+            "name": "Video Player",
+            "description": "Embedded video player with multi-server support (3 servers), supporting both movies and TV shows with dynamic URL generation.",
+            "files": [
+                "frontend/src/components/VideoPlayer.jsx"
+            ]
+        },
+        {
+            "name": "Home Page",
+            "description": "Main landing page with hero banner and multiple movie rows (Trending, Top Rated, Popular, Upcoming) with session initialization.",
+            "files": [
+                "frontend/src/pages/Home.jsx"
+            ]
+        },
+        {
+            "name": "Movies Page",
+            "description": "Dedicated movies catalog page with grid layout displaying popular movies.",
+            "files": [
+                "frontend/src/pages/Movies.jsx"
+            ]
+        },
+        {
+            "name": "TV Shows Page",
+            "description": "TV shows catalog page with grid layout displaying popular TV shows.",
+            "files": [
+                "frontend/src/pages/TVShows.jsx"
+            ]
+        },
+        {
+            "name": "Suggested Movies Page",
+            "description": "Session-based personalized recommendations showing movies similar to user's interactions with fallback to popular content.",
+            "files": [
+                "frontend/src/pages/Suggested.jsx"
+            ]
+        },
+        {
+            "name": "Search Page",
+            "description": "Full-page search interface with debounced input, real-time results display, and multi-media search (movies and TV shows).",
+            "files": [
+                "frontend/src/pages/Search.jsx"
+            ]
+        },
+        {
+            "name": "Movie Details Page",
+            "description": "Comprehensive movie details page with backdrop, metadata (rating, year, runtime, genres), overview, embedded video player, and similar movies row. Records user interaction for suggestions.",
+            "files": [
+                "frontend/src/pages/Details.jsx"
+            ]
+        },
+        {
+            "name": "API Client",
+            "description": "Axios-based API client with session management, request interceptors for session ID, and methods for all TMDB endpoints (trending, popular, top-rated, search, details, suggestions, interactions).",
+            "files": [
+                "frontend/src/api/client.js"
+            ]
+        },
+        {
+            "name": "Routing",
+            "description": "React Router configuration with routes for Home, Movies, TV Shows, Suggested Movies, Search, and Movie Details pages.",
+            "files": [
+                "frontend/src/App.jsx"
+            ]
+        },
+        {
+            "name": "Session Management",
+            "description": "Frontend session initialization and tracking using localStorage for session ID, integrated with backend for personalized suggestions.",
+            "files": [
+                "frontend/src/api/client.js"
+            ]
+        },
+        {
+            "name": "Responsive Design",
+            "description": "Mobile-first responsive design using Tailwind CSS with breakpoints for mobile, tablet, and desktop layouts.",
+            "files": [
+                "frontend/src/index.css",
+                "frontend/src/App.css"
+            ]
+        }
+    ]
+}

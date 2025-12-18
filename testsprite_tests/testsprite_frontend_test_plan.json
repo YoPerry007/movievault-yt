@@ -1,0 +1,474 @@
+[
+  {
+    "id": "TC001",
+    "title": "Home Page Load and Hero Banner Display",
+    "description": "Verify that the Home page loads correctly with the hero banner displaying a trending movie's backdrop, title, overview, and action buttons.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to the Home page URL."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the hero banner is visible with a backdrop image."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the trending movie's title and overview are correctly displayed."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm Play and More Info buttons are present and clickable."
+      }
+    ]
+  },
+  {
+    "id": "TC002",
+    "title": "Navigation Bar Responsive Behavior",
+    "description": "Verify the navigation bar is responsive with logo, menu links, and hamburger menu on mobile.",
+    "category": "ui",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the application on desktop viewport."
+      },
+      {
+        "type": "assertion",
+        "description": "Check visibility of Nav Bar with logo and all menu links (Home, Movies, TV Shows, Suggested Movies)."
+      },
+      {
+        "type": "action",
+        "description": "Resize viewport to mobile screen size."
+      },
+      {
+        "type": "assertion",
+        "description": "Check hamburger menu is visible and menu links are hidden initially."
+      },
+      {
+        "type": "action",
+        "description": "Click on hamburger menu."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that the menu expands showing all links."
+      }
+    ]
+  },
+  {
+    "id": "TC003",
+    "title": "Horizontal Scrollable Movie Rows Interaction",
+    "description": "Verify smooth horizontal scrolling functionality and animation in movie rows (Trending, Top Rated, Popular, Upcoming).",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "On the Home page, locate each movie row section."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that each row displays multiple movie cards horizontally scrollable."
+      },
+      {
+        "type": "action",
+        "description": "Use navigation arrows or mouse/gesture to scroll horizontally."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify smooth scrolling animations without jank."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure all movie cards load and images are visible throughout scroll range."
+      }
+    ]
+  },
+  {
+    "id": "TC004",
+    "title": "Movie Details Page Content and Video Playback",
+    "description": "Verify that clicking on a movie card navigates to the movie details page displaying metadata, cast, similar movies, and playable video player with multi-server support.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Movies page."
+      },
+      {
+        "type": "action",
+        "description": "Click on a movie card thumbnail."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify navigation to Movie Details page."
+      },
+      {
+        "type": "assertion",
+        "description": "Check presence of movie backdrop, title, rating, year, runtime, genres, and overview."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify embedded video player is visible and can select from 3 streaming servers."
+      },
+      {
+        "type": "action",
+        "description": "Switch between streaming servers."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify video streams load and play without errors."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify 'Similar Movies' row is displayed and functional."
+      }
+    ]
+  },
+  {
+    "id": "TC005",
+    "title": "Responsive Grid Layout for Movies and TV Shows Pages",
+    "description": "Verify that Movies and TV Shows pages display content in responsive grid layouts adjusting columns based on screen size.",
+    "category": "ui",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Movies page."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify movie cards are displayed in grid with 2 columns on mobile."
+      },
+      {
+        "type": "action",
+        "description": "Resize viewport to tablet size."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify grid layout adjusts to 3-4 columns."
+      },
+      {
+        "type": "action",
+        "description": "Resize viewport to desktop size."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify grid layout shows 5-6 columns of movie cards."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to TV Shows page and repeat above steps."
+      }
+    ]
+  },
+  {
+    "id": "TC006",
+    "title": "Search Page Debounced Real-Time Search",
+    "description": "Verify Search page input triggers real-time debounced search (at 500ms delay) returning multi-media results for movies and TV shows.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Search page."
+      },
+      {
+        "type": "action",
+        "description": "Type a search query continuously with less than 500ms pauses."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm API requests are not triggered on every keystroke but after 500ms pause."
+      },
+      {
+        "type": "action",
+        "description": "Pause typing for >500ms."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify search results from both movies and TV shows appear promptly."
+      },
+      {
+        "type": "action",
+        "description": "Click on search result item."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm navigation to correct details page."
+      }
+    ]
+  },
+  {
+    "id": "TC007",
+    "title": "Session-Based Personalized Suggestions Generation",
+    "description": "Validate session tracking of user clicks stores data locally and sends it to backend, enabling Suggested Movies page to display personalized recommendations or fallback popular content.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Start a new session with no prior interaction (clear localStorage)."
+      },
+      {
+        "type": "action",
+        "description": "Navigate to Suggested Movies page."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that fallback popular movies are displayed when no session history exists."
+      },
+      {
+        "type": "action",
+        "description": "Click on multiple movie cards on Movies or Home pages to generate session interactions."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that session interaction data is recorded in localStorage and sent to backend API."
+      },
+      {
+        "type": "action",
+        "description": "Navigate again to Suggested Movies page."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm personalized movie recommendations are shown based on session interactions."
+      }
+    ]
+  },
+  {
+    "id": "TC008",
+    "title": "API Backend Endpoint Status and Response Validation",
+    "description": "Test all backend API endpoints (trending, popular, top-rated, search, details, suggestions, interactions) return correct HTTP status codes and valid JSON responses.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Send API requests to each endpoint via API client or Swagger UI."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify HTTP status codes returned are 200 for successful requests."
+      },
+      {
+        "type": "assertion",
+        "description": "Validate JSON response structure matches expected schema (e.g., movies array, metadata fields)."
+      },
+      {
+        "type": "action",
+        "description": "Send invalid or malformed requests."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify appropriate error codes (e.g., 400, 404) and descriptive error messages."
+      }
+    ]
+  },
+  {
+    "id": "TC009",
+    "title": "Error Handling for TMDb API Unavailability",
+    "description": "Verify that the application gracefully handles scenarios when TMDb API is unavailable or returns errors without breaking user experience.",
+    "category": "error handling",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Simulate TMDb API failure or network error on backend requests."
+      },
+      {
+        "type": "assertion",
+        "description": "Check UI displays user-friendly error messages or fallback content in affected sections."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify the application remains responsive and navigation continues to function normally."
+      }
+    ]
+  },
+  {
+    "id": "TC010",
+    "title": "LocalStorage Session Management Persistence",
+    "description": "Verify that session ID and user interaction session data persist in localStorage across navigation and page reloads.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Open the app and trigger session initialization."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm session ID is present in localStorage."
+      },
+      {
+        "type": "action",
+        "description": "Interact by clicking several movie cards."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure interaction data is recorded and updated in localStorage."
+      },
+      {
+        "type": "action",
+        "description": "Reload the page or navigate to another page."
+      },
+      {
+        "type": "assertion",
+        "description": "Confirm session ID and interaction data remain persistent in localStorage."
+      }
+    ]
+  },
+  {
+    "id": "TC011",
+    "title": "Navigation Link Active State and Route Highlighting",
+    "description": "Verify navigation links highlight correctly based on active route, and menu collapses or expands appropriately on different screen sizes.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to each main route (Home, Movies, TV Shows, Suggested Movies, Search)."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the navigation link corresponding to the current route is highlighted visually."
+      },
+      {
+        "type": "action",
+        "description": "On mobile viewport, open and close the hamburger menu."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify menu expands and collapses smoothly with correct visibility of links."
+      }
+    ]
+  },
+  {
+    "id": "TC012",
+    "title": "Caching Effectiveness to Reduce TMDb API Requests",
+    "description": "Validate that the backend caching mechanism reduces the number of TMDb API requests during repeated data fetches.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform data fetches through the frontend (e.g., trending, popular movies) multiple times in a short span."
+      },
+      {
+        "type": "assertion",
+        "description": "Monitor backend TMDb API request logs to confirm that repeated identical requests use cached data rather than triggering new TMDb API calls."
+      }
+    ]
+  },
+  {
+    "id": "TC013",
+    "title": "UI Animations Smoothness and Performance",
+    "description": "Verify all UI animations and effects (hover, scrolling, transitions, glassmorphism) render smoothly without jank on supported devices and browsers.",
+    "category": "ui",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Perform interactions causing animations (hover over movie cards, scroll movie rows, open/close menus)."
+      },
+      {
+        "type": "assertion",
+        "description": "Observe animations for smoothness, absence of frame drops or visual glitches."
+      }
+    ]
+  },
+  {
+    "id": "TC014",
+    "title": "Filtering and Sorting on Movies and TV Shows Pages",
+    "description": "Verify that filtering by genre and sorting criteria on Movies and TV Shows pages updates the content grid correctly.",
+    "category": "functional",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to Movies page."
+      },
+      {
+        "type": "action",
+        "description": "Apply genre filters."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify displayed movies update to match selected genres."
+      },
+      {
+        "type": "action",
+        "description": "Change sorting criteria (e.g., rating ascending, release date descending)."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify movies are correctly sorted according to the chosen criteria."
+      },
+      {
+        "type": "action",
+        "description": "Repeat steps on TV Shows page."
+      }
+    ]
+  },
+  {
+    "id": "TC015",
+    "title": "SPA Navigation Without Full Page Reloads",
+    "description": "Verify that navigating between pages and components happens seamlessly without full page reloads, preserving SPA behavior.",
+    "category": "functional",
+    "priority": "High",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Click on navigation links and movie cards to switch pages."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify URL updates without full page reload."
+      },
+      {
+        "type": "assertion",
+        "description": "Check that the content updates dynamically and quickly."
+      },
+      {
+        "type": "assertion",
+        "description": "Ensure session data and UI state are preserved during navigation."
+      }
+    ]
+  },
+  {
+    "id": "TC016",
+    "title": "Video Player Multi-Server Streaming Error Handling",
+    "description": "Validate that the embedded video player correctly handles errors (e.g., unavailable server) for each streaming server and fallback behavior functions as expected.",
+    "category": "error handling",
+    "priority": "Medium",
+    "steps": [
+      {
+        "type": "action",
+        "description": "Navigate to a movie details page."
+      },
+      {
+        "type": "action",
+        "description": "Manually simulate server errors or unavailability for one or more streaming servers."
+      },
+      {
+        "type": "action",
+        "description": "Select the affected streaming server in the video player."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify that a clear error message or notification appears indicating playback failure."
+      },
+      {
+        "type": "action",
+        "description": "Switch to an alternative streaming server."
+      },
+      {
+        "type": "assertion",
+        "description": "Verify video playback works correctly if alternative server is available."
+      }
+    ]
+  }
+]

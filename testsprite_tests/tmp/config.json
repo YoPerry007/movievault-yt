@@ -1,0 +1,16 @@
+{
+  "status": "commited",
+  "type": "frontend",
+  "scope": "codebase",
+  "localEndpoint": "http://localhost:5173",
+  "executionArgs": {
+    "projectName": "movievault",
+    "projectPath": "c:\\Users\\Corniel Ventures\\Desktop\\movievault",
+    "testIds": [],
+    "additionalInstruction": "",
+    "envs": {
+      "API_KEY": "sk-user-pJfmSu8o3bkXEmihym4UkpjrkrtXNAdfZqacwHNK2Zb5vJGJyiCeMnZu4epMSJ5ab5aVjiKPKbdHP6BVBVtwVRVRIQkCXqHp7jG-xWQ_SlUeqKljADZj2LAjPva9pW2OOFw"
+    }
+  },
+  "proxy": "http://72b4ce43-2453-4a9a-8067-c8be863c92e1:l3saG0Y3Wp9sFh0Uri9AnMviEMK1DDMB@tun.testsprite.com:8080"
+}
