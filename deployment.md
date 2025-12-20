@@ -19,7 +19,7 @@ Your project is now configured for deployment on Render (Backend) and Netlify (F
 2.  **Connect your GitHub Repository**.
 3.  **Base Directory**: `frontend`
 4.  **Build Command**: `npm run build`
-5.  **Publish Directory**: `frontend/dist`
+5.  **Publish Directory**: `dist` (Note: `netlify.toml` is now inside the `frontend` folder).
 6.  **Environment Variables**:
     *   `VITE_API_BASE_URL`: `https://movievault-yt.onrender.com/api` (Replace with your actual Render URL if different).
 
