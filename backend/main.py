@@ -13,13 +13,12 @@ origins = [
     "http://localhost:5173",
     "http://localhost:3000",
     "https://movievault-yt.onrender.com",
-    "https://movievault-yt.netlify.app", # Replace with your actual Netlify domain
-    "*" # Keep for now for fallback, but ideally use specific domains
+    "https://movievault-yt.netlify.app", # Fixed Netlify domain
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # Render/Netlify setup often works better with * or explicit lists
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
